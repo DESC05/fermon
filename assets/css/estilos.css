@@ -1,0 +1,478 @@
+@font-face {
+  font-family: "Big Shoulders";
+  src: url("../fonts/big-shoulders.woff2") format("woff2");
+  font-weight: 500 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../fonts/instrument-sans.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+/* Atardecer de obra: casi negro cálido, hueso y el naranja de la marca */
+:root {
+  --noche: #0e0c0a;
+  --carbon: #1b1814;
+  --hueso: #efe8dc;
+  --arena: #b3a794;
+  --naranja: #f26a1b;
+  --marca: #02122d;   /* azul del logo */
+  --borde: clamp(1.25rem, 3.4vw, 3rem);
+  --radio: clamp(1.1rem, 2.2vw, 2rem);   /* esquina de las secciones que se apilan */
+  --display: "Big Shoulders", "Arial Narrow", sans-serif;
+  --texto: "Instrument Sans", system-ui, sans-serif;
+  --suave: cubic-bezier(.2, .7, .2, 1);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--noche);
+  color: var(--hueso);
+  font: 400 1.0625rem/1.55 var(--texto);
+  -webkit-font-smoothing: antialiased;
+}
+img, video, canvas { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, p, figure, ol { margin: 0; }
+ol { padding: 0; list-style: none; }
+:focus-visible { outline: 3px solid var(--naranja); outline-offset: 3px; }
+::selection { background: var(--naranja); color: var(--noche); }
+
+.saltar {
+  position: fixed; left: 1rem; top: -4rem; z-index: 100;
+  background: var(--hueso); color: var(--noche); padding: .6rem 1rem; font-weight: 600;
+}
+.saltar:focus { top: 1rem; }
+
+/* ---------- Piezas comunes ---------- */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+  min-height: 3rem; padding: .85rem 1.5rem;
+  background: var(--naranja); color: var(--noche); border: 1.5px solid var(--naranja);
+  font: 600 1rem/1 var(--texto); text-decoration: none; border-radius: 999px;
+  transition: background-color .3s var(--suave), color .3s var(--suave), border-color .3s var(--suave), transform .2s var(--suave);
+}
+.boton i { font-style: normal; display: inline-block; transition: transform .35s var(--suave); }
+.boton:hover { background: var(--hueso); border-color: var(--hueso); transform: translateY(-2px); }
+.boton:hover i { transform: translateY(3px); }
+.boton:active { transform: translateY(0) scale(.97); }
+.boton--linea { background: transparent; color: var(--hueso); border-color: rgb(239 232 220 / .35); }
+.boton--linea:hover { background: transparent; border-color: var(--hueso); }
+.boton--chico { min-height: 2.6rem; padding: .6rem 1.15rem; font-size: .9375rem; }
+.boton--grande { min-height: 3.75rem; padding: 1rem 2rem; font-size: 1.125rem; }
+.boton--grande:hover i { transform: translateX(4px); }
+
+.ceja {
+  display: flex; align-items: center; gap: .7rem;
+  font: 600 .8125rem/1 var(--texto); letter-spacing: .16em; text-transform: uppercase; color: var(--arena);
+}
+.ceja span { color: var(--naranja); }
+.ceja span::after { content: ""; display: inline-block; width: 1.6rem; height: 1px; margin-left: .7rem; vertical-align: middle; background: currentColor; }
+
+.titulo {
+  font: 900 clamp(3.4rem, 8.6vw, 8.8rem)/.84 var(--display);
+  text-transform: uppercase; letter-spacing: -.01em;
+}
+
+/* Palabras que suben dentro de su caja */
+/* El relleno deja lugar a tildes y signos (Á, ¿) que salen de la caja con interlineado tan apretado */
+.palabra { display: inline-block; overflow: hidden; vertical-align: top; padding: .16em 0 .2em; margin: -.16em 0 -.2em; }
+.palabra > span { display: inline-block; will-change: transform; }
+
+/* Secciones que entran apiladas sobre la anterior, como láminas */
+.separa, .terreno, .entra, .obras, .cierre {
+  position: relative; margin-top: calc(var(--radio) * -1);
+  border-radius: var(--radio) var(--radio) 0 0;
+}
+
+/* ---------- Barra ---------- */
+.barra {
+  position: fixed; inset: 0 0 auto; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .85rem var(--borde);
+  transition: transform .6s var(--suave);
+}
+/* Al bajar, la barra se esconde para no tapar títulos; al subir, vuelve */
+.barra.oculta { transform: translateY(-130%); }
+.barra.sobre-naranja > .boton { background: var(--noche); border-color: var(--noche); color: var(--hueso); }
+.barra__marca {
+  display: flex; align-items: center; gap: .65rem; padding: .25rem 1.1rem .25rem .25rem;
+  background: var(--marca); color: #fff; border-radius: 999px; text-decoration: none; font-weight: 600;
+  transition: transform .2s var(--suave);
+}
+.barra__marca:hover { transform: translateY(-2px); }
+.barra__marca img { width: 2.4rem; height: 2.4rem; border-radius: 50%; }
+.barra__marca span { white-space: nowrap; }
+.barra__nav {
+  display: flex; gap: .25rem; padding: .3rem; border-radius: 999px;
+  background: rgb(14 12 10 / .72); border: 1px solid rgb(239 232 220 / .1);
+}
+.barra__nav a {
+  position: relative; padding: .55rem 1rem; border-radius: 999px;
+  font-size: .9375rem; font-weight: 500; text-decoration: none; color: var(--hueso);
+  transition: background-color .3s var(--suave), color .3s var(--suave);
+}
+.barra__nav a:hover { background: var(--hueso); color: var(--noche); }
+
+/* ---------- Portada ---------- */
+.portada {
+  position: relative; min-height: 100vh; min-height: 100svh;
+  display: grid; grid-template-rows: auto 1fr auto; gap: 1.5rem;
+  padding: 6.25rem var(--borde) clamp(1.5rem, 4vh, 2.75rem); overflow: hidden;
+  background: radial-gradient(70% 55% at 50% 52%, rgb(242 106 27 / .16), transparent 70%), var(--noche);
+}
+.portada__arriba {
+  display: flex; justify-content: space-between; gap: 1rem; padding-bottom: 1rem;
+  border-bottom: 1px solid rgb(239 232 220 / .14);
+  font-size: .8125rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--arena);
+}
+.portada__marca {
+  position: relative; align-self: center; text-align: center;
+  font: 900 clamp(6rem, 27.5vw, 31rem)/.8 var(--display); letter-spacing: -.02em;
+  will-change: transform;
+}
+.portada__tinta { display: block; color: var(--carbon); }
+/* La foto entra con dos traslaciones opuestas (velo y foto): solo transform, sin repintar */
+.portada__velo { position: absolute; inset: 0; overflow: hidden; transform: translateX(-100%); }
+.portada__foto {
+  position: absolute; inset: 0; transform: translateX(100%);
+  background: url("../video/portada.jpg") 26% 62% / 175% auto;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.portada__pie { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem 3rem; flex-wrap: wrap; }
+.portada__titulo {
+  max-width: 16ch;
+  font: 800 clamp(1.9rem, 3.4vw, 3.4rem)/.95 var(--display); text-transform: uppercase; letter-spacing: .005em;
+}
+.portada__acciones { display: flex; gap: .75rem; flex-wrap: wrap; }
+
+/* ---------- La obra (cine) ---------- */
+/* overflow: clip no crea un contenedor de scroll, así la escena fija (sticky) sigue funcionando */
+.cine { position: relative; height: 480vh; background: var(--noche); overflow: clip; }
+.cine__escena { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+/* El video nunca cambia de tamaño en pantalla (ver main.js): la entrada es un recorte que se abre */
+.cine__marco { position: absolute; inset: 0; overflow: hidden; }
+.cine__video { width: 100%; height: 100%; object-fit: cover; }
+/* Sombras para leer el texto sobre el video */
+.cine__escena::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgb(14 12 10 / .5), transparent 22%, transparent 48%, rgb(14 12 10 / .82)),
+    linear-gradient(90deg, rgb(14 12 10 / .5), transparent 55%);
+}
+.cine__ceja { position: absolute; z-index: 1; left: var(--borde); top: 6.25rem; color: var(--hueso); }
+.cine__textos {
+  position: absolute; z-index: 1; left: var(--borde); right: var(--borde);
+  bottom: calc(clamp(1.5rem, 4vh, 2.75rem) + 4.5rem); display: grid;
+}
+.cine__titulo {
+  grid-area: 1 / 1; align-self: end; max-width: 9ch;
+  font: 900 clamp(3.2rem, min(9.5vw, 15vh), 11rem)/.82 var(--display); text-transform: uppercase; letter-spacing: -.01em;
+  opacity: 0; will-change: transform, opacity;
+}
+.cine__pasos {
+  position: absolute; z-index: 1; left: var(--borde); right: var(--borde); bottom: clamp(1.5rem, 4vh, 2.75rem);
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(.5rem, 1.4vw, 1.25rem);
+}
+.cine__pasos li {
+  position: relative; padding-top: 1rem; opacity: .45;
+  font: 700 clamp(.95rem, 1.25vw, 1.2rem)/1.1 var(--display); text-transform: uppercase; letter-spacing: .05em;
+  transition: opacity .6s var(--suave);
+}
+.cine__pasos li span { color: var(--naranja); margin-right: .3rem; }
+.cine__pasos li b { font-weight: inherit; }
+.cine__pasos li.activo { opacity: 1; }
+/* Riel de cada paso: la parte naranja se llena con el avance de ese tramo */
+.cine__pasos li::before, .cine__pasos i {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+}
+.cine__pasos li::before { background: rgb(239 232 220 / .22); }
+.cine__pasos i { background: var(--naranja); transform-origin: left; transform: scaleX(0); }
+
+/* ---------- Sepárala ---------- */
+/* La sección es alta y la escena queda fija: el scroll arma la casa y luego la separa */
+.separa { height: 220vh; background: var(--hueso); color: var(--noche); overflow: clip; z-index: 1; }
+.separa__escena {
+  position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); align-items: center; gap: 2rem;
+  padding: 5.5rem var(--borde) 2rem;
+}
+.separa .ceja { color: #6f665a; }
+.separa__texto { display: grid; gap: 1.5rem; max-width: 30rem; }
+.separa__texto > p { color: #4b453d; font-size: 1.125rem; }
+.control { display: grid; gap: .6rem; font-weight: 600; font-size: .9375rem; }
+.control input { accent-color: var(--naranja); width: 100%; min-height: 2.75rem; cursor: pointer; }
+.separa__maqueta { position: relative; height: min(80vh, 48rem); cursor: grab; touch-action: pan-y; }
+.separa__maqueta:active { cursor: grabbing; }
+.separa__maqueta canvas { width: 100%; height: 100%; }
+.separa__etiquetas span {
+  position: absolute; left: 0; top: 0; opacity: 0; white-space: nowrap;
+  padding: .35rem .7rem; background: var(--noche); color: var(--hueso); border-radius: .3rem;
+  font: 800 clamp(.95rem, 1.4vw, 1.2rem)/1 var(--display); text-transform: uppercase; letter-spacing: .04em;
+  will-change: transform, opacity;
+}
+.separa__etiquetas span::after { content: ""; position: absolute; right: 100%; top: 50%; width: 2.2rem; height: 1.5px; background: var(--noche); }
+/* Celular: etiqueta chica pegada a la izquierda, con la raya apuntando a la casa */
+.separa__etiquetas span.izq { padding: .3rem .5rem; font-size: .8rem; }
+.separa__etiquetas span.izq::after { right: auto; left: 100%; width: 1rem; }
+.separa__pista { position: absolute; right: 0; bottom: 0; font-size: .875rem; color: #6f665a; }
+
+/* ---------- Terreno ---------- */
+.terreno {
+  overflow: hidden; z-index: 2; isolation: isolate;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 2.5rem 4rem;
+  min-height: 100vh; min-height: 100svh; padding: 7rem var(--borde) 4rem;
+  background: var(--noche);
+}
+/* Más alto que la sección para que el parallax (solo desplazamiento) no deje bordes */
+.terreno__fondo { position: absolute; left: 0; top: -6%; width: 100%; height: 112%; max-width: none; object-fit: cover; z-index: -2; will-change: transform; }
+.terreno::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, rgb(14 12 10 / .82), rgb(14 12 10 / .45) 60%, rgb(14 12 10 / .3));
+}
+.terreno__texto { display: grid; gap: 1.5rem; max-width: 34rem; }
+.terreno__texto > p { font-size: 1.125rem; color: rgb(239 232 220 / .86); }
+.terreno__pasos { display: grid; counter-reset: paso; border-top: 1px solid rgb(239 232 220 / .18); }
+.terreno__pasos li {
+  counter-increment: paso;
+  padding: .95rem 0 .95rem 2.2rem; text-indent: -2.2rem; /* la segunda línea queda alineada con el texto, no bajo el número */
+  border-bottom: 1px solid rgb(239 232 220 / .18); color: rgb(239 232 220 / .86);
+}
+.terreno__pasos li::before { content: "0" counter(paso); display: inline-block; width: 2.2rem; text-indent: 0; font: 700 1rem/1 var(--display); color: var(--naranja); }
+.terreno__pasos b { color: var(--hueso); font-weight: 600; }
+/* Ancho limitado por la columna y por el alto de pantalla, para que nunca tape el texto */
+.antes {
+  --corte: 50%; position: relative; justify-self: end;
+  width: min(100%, min(76vh, 44rem) * .8); aspect-ratio: 4 / 5; overflow: hidden; border-radius: .9rem;
+  box-shadow: 0 30px 80px rgb(0 0 0 / .45);
+}
+.antes img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* El corte se mueve solo con transform (ventana que avanza y foto que retrocede lo mismo):
+   un clip-path que cambia repintaba la foto entera en cada cuadro */
+.antes__obra { position: absolute; inset: 0; overflow: hidden; transform: translateX(calc(var(--corte) - 100%)); will-change: transform; }
+.antes__obra img { transform: translateX(calc(100% - var(--corte))); will-change: transform; }
+.antes__linea { position: absolute; inset: 0; transform: translateX(calc(var(--corte) - 100%)); pointer-events: none; will-change: transform; }
+.antes__linea::before { content: ""; position: absolute; top: 0; bottom: 0; right: -1px; width: 2px; background: var(--hueso); }
+.antes__linea::after {
+  content: "↔"; position: absolute; top: 50%; right: 0; width: 3rem; height: 3rem; translate: 50% -50%;
+  display: grid; place-items: center; border-radius: 50%; background: var(--hueso); color: var(--noche);
+  font-size: 1.1rem; box-shadow: 0 4px 18px rgb(0 0 0 / .35);
+}
+.antes figcaption {
+  position: absolute; inset: auto 0 0; display: flex; justify-content: space-between; padding: 1rem 1.1rem;
+  font: 800 1.1rem/1 var(--display); text-transform: uppercase; letter-spacing: .05em; pointer-events: none;
+  text-shadow: 0 1px 10px rgb(0 0 0 / .5);
+}
+.antes__control { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.antes:has(.antes__control:focus-visible) { outline: 3px solid var(--naranja); outline-offset: 4px; }
+
+/* ---------- Entra: puerta doble de madera que se abre sobre el interior ---------- */
+/* overflow: clip (no hidden) para que la escena fija funcione */
+.entra { z-index: 3; height: 190vh; background: var(--noche); overflow: clip; }
+.entra__escena { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+/* El interior se ve a través de un vano con marco claro (como los de sus casas), no a pantalla completa.
+   PC: vano a la derecha y texto a la izquierda. Pantallas de pie: vano arriba y texto debajo. */
+.entra { --vano-h: min(74svh, 34vw); --vano-w: calc(var(--vano-h) * 1.6); --jamba: clamp(10px, 1.1vw, 18px); }
+.entra__vano {
+  position: absolute; z-index: 1; top: calc(50% + 1.5rem); right: calc(var(--borde) + var(--jamba));
+  width: var(--vano-w); height: var(--vano-h); translate: 0 -50%;
+  overflow: hidden; border-radius: 3px; background: #1d1a17;
+  box-shadow: 0 0 0 var(--jamba) #e8e0d2, 0 0 0 calc(var(--jamba) + 1px) rgb(0 0 0 / .25), 0 40px 90px rgb(0 0 0 / .6);
+}
+.entra__vano::after { /* sombra interior del marco sobre la escena */
+  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  box-shadow: inset 0 10px 24px rgb(0 0 0 / .45), inset 0 0 0 1px rgb(0 0 0 / .4);
+}
+.entra__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.entra__puerta { position: absolute; inset: 0; z-index: 2; display: flex; perspective: 2400px; }
+.entra__hoja {
+  position: relative; flex: 1; backface-visibility: hidden; will-change: transform;
+  background: #6b4429 url("../img/puerta-madera.jpg") center / cover;
+  /* marco de aluminio negro y un filo de luz por dentro */
+  box-shadow: inset 0 0 0 clamp(8px, 1vw, 16px) #141312, inset 0 0 0 calc(clamp(8px, 1vw, 16px) + 2px) rgb(255 255 255 / .08);
+}
+.entra__hoja--izq { transform-origin: 0 50%; }
+.entra__hoja--der { transform-origin: 100% 50%; }
+.entra__hoja::before { /* luz pareja de arriba y sombra hacia la bisagra */
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgb(255 236 210 / .1), transparent 40%, rgb(0 0 0 / .28));
+}
+.entra__hoja::after { /* manija vertical junto al centro */
+  content: ""; position: absolute; top: 33%; width: clamp(8px, .8vw, 12px); height: 34%;
+  border-radius: 99px; background: linear-gradient(90deg, #3a3a3a, #0c0c0c 60%, #262626);
+  box-shadow: 0 6px 16px rgb(0 0 0 / .45);
+}
+.entra__hoja--izq::after { right: clamp(1.4rem, 3vw, 3rem); }
+.entra__hoja--der::after { left: clamp(1.4rem, 3vw, 3rem); }
+.entra__hoja i { position: absolute; inset: 0; background: #000; opacity: 0; } /* se oscurece al girar */
+.entra__llamado { /* centrado sobre el vano */
+  position: absolute; top: calc(50% + 1.5rem); right: calc(var(--borde) + var(--jamba)); translate: 0 -50%;
+  width: var(--vano-w); height: var(--vano-h); z-index: 3; display: grid; place-content: center; justify-items: center; gap: 1.2rem;
+  pointer-events: none; color: var(--hueso); text-align: center;
+}
+.entra__llamado .ceja { color: var(--hueso); }
+.entra__palabra {
+  font: 900 min(21vw, calc(var(--vano-h) * .4))/.8 var(--display); text-transform: uppercase; letter-spacing: -.01em;
+  text-shadow: 0 12px 60px rgb(0 0 0 / .5);
+}
+.entra__pista {
+  padding: .6rem 1.1rem; border-radius: 99px; background: rgb(14 12 10 / .55);
+  font-weight: 600; font-size: .95rem; letter-spacing: .02em;
+}
+.entra__pista i { display: inline-block; margin-left: .3rem; font-style: normal; color: var(--naranja); }
+.entra__texto {
+  position: absolute; z-index: 3; left: var(--borde); bottom: calc((100% - var(--vano-h)) / 2 - 1.5rem);
+  width: calc(100% - var(--vano-w) - 2 * var(--jamba) - 3 * var(--borde)); max-width: 34rem;
+  display: grid; gap: 1.2rem; color: var(--hueso);
+  opacity: 0; transform: translateY(24px); transition: opacity .8s var(--suave), transform .8s var(--suave);
+}
+.entra.abierta .entra__texto { opacity: 1; transform: none; }
+.entra__texto .titulo { font-size: clamp(2.6rem, 4.4vw, 5.4rem); }
+.entra__lista { display: flex; flex-wrap: wrap; gap: .55rem; list-style: none; padding: 0; margin: 0; }
+@media (max-aspect-ratio: 4/5) {
+  /* alto: lo que queda entre la barra y el texto (unos 15,5rem, más aire), sin pasar de 54svh */
+  .entra { --vano-h: min(54svh, calc(100svh - 4.6rem - 2 * var(--jamba) - 17rem)); --vano-w: min(calc(100% - 2 * var(--borde) - 2 * var(--jamba)), 44svh); }
+  .entra__vano, .entra__llamado { top: calc(4.6rem + var(--jamba)); right: auto; left: 50%; translate: -50% 0; }
+  .entra__texto { right: var(--borde); width: auto; max-width: none; bottom: clamp(1.6rem, 5svh, 3rem); }
+  .entra__texto .titulo { font-size: clamp(2.4rem, 10vw, 4.6rem); }
+}
+.entra__lista li {
+  padding: .55rem 1rem; border: 1px solid rgb(239 232 220 / .4); border-radius: 99px;
+  background: rgb(14 12 10 / .4); font-weight: 600; font-size: .95rem;
+}
+
+/* ---------- Obra real ---------- */
+/* 5 columnas x 2 filas de tarjetas 4:5; el video ocupa 2x2. El ancho sale del alto de pantalla para que entre en una */
+.obras {
+  z-index: 4; background: var(--hueso); color: var(--noche);
+  min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 5.5rem var(--borde) 4rem;
+}
+.obras__rejilla {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .8rem;
+  width: min(100%, calc((100svh - 9.5rem) * 2 + 1.6rem));
+}
+.obras__rejilla > figure { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: .7rem; background: var(--carbon); }
+.obras__rejilla img, .obras__video video { width: 100%; height: 100%; object-fit: cover; }
+.obras__rejilla img { transition: transform .9s var(--suave); }
+.obras__rejilla > figure:hover img { transform: scale(1.03); }
+.obras__video { grid-column: 2 / span 2; grid-row: 1 / span 2; aspect-ratio: auto !important; }
+.obras__texto { display: grid; align-content: space-between; gap: 1rem; padding: .2rem 0 .4rem; }
+.obras .ceja { color: #6f665a; }
+.obras__titulo { font: 900 clamp(2.2rem, 3.6vw, 4.2rem)/.86 var(--display); text-transform: uppercase; letter-spacing: -.01em; }
+.obras__texto > p:last-child { color: #4b453d; font-size: 1.0625rem; }
+
+/* ---------- Cierre ---------- */
+.cierre { z-index: 5; background: var(--naranja); color: var(--noche); padding: clamp(5rem, 12vh, 8rem) var(--borde) 0; overflow: hidden; }
+.cierre__marca {
+  position: relative; text-align: center;
+  font: 900 clamp(6rem, 27.5vw, 31rem)/.8 var(--display); letter-spacing: -.02em; color: var(--noche);
+}
+/* Cada losa es una franja (top y height los pone main.js) con el nombre corrido adentro */
+.cierre__marca .losa { position: absolute; left: 0; right: 0; overflow: hidden; will-change: transform; }
+.cierre__marca .losa b { position: absolute; left: 0; right: 0; color: var(--noche); font-weight: inherit; }
+.cierre__marca.armada { color: transparent; }
+.cierre__pie {
+  display: grid; grid-template-columns: 1fr auto; gap: 1.25rem 3rem; align-items: end;
+  margin-top: clamp(2.5rem, 6vh, 4rem);
+}
+.cierre__pie .titulo { font-size: clamp(2.8rem, 6vw, 6.2rem); }
+.signo { display: inline-block; transform: translateY(-.2em); } /* ¿ y ¡ a la altura de las mayúsculas (main.js) */
+.cierre__pie p { grid-column: 1; max-width: 32rem; font-size: 1.125rem; }
+.cierre__pie .boton { grid-column: 2; grid-row: 1 / span 2; background: var(--noche); border-color: var(--noche); color: var(--hueso); }
+.cierre__pie .boton:hover { background: var(--hueso); border-color: var(--hueso); color: var(--noche); }
+.pie {
+  display: flex; align-items: center; gap: 1rem 1.5rem; flex-wrap: wrap;
+  margin-top: clamp(3rem, 8vh, 5rem); padding: 1.6rem 0 2rem; border-top: 1.5px solid var(--noche);
+  font-size: .9375rem;
+}
+.pie img { width: 3rem; height: 3rem; border-radius: 50%; }
+.pie__creditos { opacity: .7; }
+.pie a { margin-left: auto; padding: .7rem 0; text-underline-offset: .25em; }
+
+/* ---------- Pantallas verticales (tablet y celular): todo en una columna, sin huecos ---------- */
+@media (max-aspect-ratio: 4/5) {
+  .terreno { grid-template-columns: 1fr; align-content: center; }
+  .separa__escena { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); align-items: stretch; padding-top: 5rem; gap: 1rem; }
+  .separa__maqueta { height: 100%; min-height: 0; }
+  .antes { justify-self: center; width: min(100%, 56svh * .8); }
+  .titulo { line-height: .92; } /* en dos o más líneas, el ¿ y las tildes no tocan la línea vecina */
+  .cine__titulo { max-width: 11ch; line-height: .9; } /* menos líneas y sin que la coma o la tilde toquen la línea vecina */
+  /* De pie, FERMON va en dos líneas (FER / MON) y llena la portada en vez de quedar como una tira */
+  .portada__marca { font-size: 46vw; line-height: .8; }
+  .portada__foto { background-size: cover; background-position: 22% 60%; }
+  /* Obra real de pie: texto, video a lo ancho y 4 fotos en 2x2 (la quinta sobra) */
+  .obras__rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 40rem); }
+  .obras__texto { grid-column: 1 / -1; padding-bottom: .6rem; }
+  .obras__video { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 4 / 5 !important; }
+  .obras__rejilla > figure:last-child { display: none; }
+  .obras__titulo { font-size: clamp(2.8rem, 12vw, 4.4rem); }
+}
+/* Tablet de pie: video 2x2 y las 4 fotos al lado, para que entre en una pantalla */
+@media (max-aspect-ratio: 4/5) and (min-width: 600px) {
+  .obras__rejilla { grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
+  .obras__video { grid-column: 1 / span 2; grid-row: 2 / span 2; aspect-ratio: auto !important; }
+}
+
+/* Celulares chicos de pie: texto de Capas más compacto para que la maqueta tenga lugar */
+@media (max-aspect-ratio: 4/5) and (max-height: 720px) {
+  .separa__escena { padding-top: 4.6rem; gap: .6rem; }
+  .separa__texto { gap: .8rem; }
+  .separa .titulo { font-size: clamp(2.4rem, 12vw, 3.4rem); }
+  .separa__texto > p { font-size: .95rem; line-height: 1.4; }
+}
+/* Celulares de 320 px: la barra solo con el logo (el enlace ya tiene su nombre en aria-label) */
+@media (max-width: 359px) {
+  .barra__marca { padding: .25rem; }
+  .barra__marca span { display: none; }
+}
+
+/* Pantallas bajas (celular en horizontal) */
+@media (max-height: 560px) {
+  .separa__escena { padding: 3.75rem var(--borde) 1rem; }
+  .separa .titulo { font-size: clamp(2.4rem, 13vh, 4rem); }
+  .separa__texto { gap: .7rem; }
+  .separa__texto > p { font-size: .95rem; line-height: 1.4; }
+  .cine__ceja { display: none; }
+  /* Interior: vano un poco menor y texto compacto para que quepa al lado */
+  .entra { --vano-h: min(70svh, 30vw); }
+  .entra__texto { gap: .7rem; }
+  .entra__texto .ceja { display: none; }
+  .entra__texto .titulo { font-size: clamp(2rem, 9vh, 2.8rem); }
+  .entra__lista { gap: .4rem; }
+  .entra__lista li { padding: .35rem .75rem; font-size: .85rem; }
+}
+
+/* ---------- Pantallas medianas y chicas ---------- */
+@media (max-width: 900px) {
+  .barra__nav { display: none; }
+}
+@media (max-width: 760px) {
+  .cine { height: 420vh; }
+  .portada__arriba p:last-child { display: none; }
+  .portada__acciones { width: 100%; }
+  .portada__acciones .boton { flex: 1; }
+  .cine__pasos li b { display: none; }   /* en celular solo los números; el título grande dice el paso */
+  .antes { height: auto; width: 100%; }
+  .terreno { padding-top: 6rem; }
+  .cierre__pie { grid-template-columns: 1fr; }
+  .cierre__pie .boton { grid-column: 1; grid-row: auto; width: 100%; }
+}
+
+/* ---------- Menos movimiento ---------- */
+.quieta .portada__velo, .quieta .portada__foto { transform: none; }
+.quieta .cine, .quieta .separa { height: auto; }
+.quieta .separa__escena { position: relative; height: auto; min-height: 100svh; }
+.quieta .cine__escena { position: relative; height: auto; min-height: 100svh; }
+.quieta .cine__textos { position: relative; inset: auto; padding: 60svh var(--borde) 6rem; gap: 1.5rem; }
+.quieta .cine__titulo { grid-area: auto; opacity: 1; }
+.quieta .cine__pasos { display: none; }
+.quieta .entra { height: auto; }
+.quieta .entra__escena { position: relative; }
+.quieta .entra__puerta, .quieta .entra__llamado { display: none; }
+.quieta .entra__texto { opacity: 1; transform: none; }
+.quieta .barra { transition: none; }
+.quieta .separa__maqueta { height: min(60svh, 40rem); }

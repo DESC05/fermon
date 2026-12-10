@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Fermon Group: desarrollo, construcción e inversión en vivienda</title>
+<meta name="description" content="Casas en Ecuador, de la tierra a las llaves. Fermon Group desarrolla, construye e invierte en vivienda.">
+<meta name="theme-color" content="#0e0c0a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fermon Group">
+<meta property="og:description" content="Casas en Ecuador, de la tierra a las llaves.">
+<meta property="og:image" content="assets/video/portada.jpg">
+<meta property="og:locale" content="es_EC">
+<link rel="icon" href="assets/img/logo.jpg" type="image/jpeg">
+<link rel="preload" href="assets/fonts/big-shoulders.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/video/portada.jpg" as="image">
+<link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body>
+<!-- Créditos de video: Mixkit (licencia gratuita de Mixkit). Detalle en medios-fermon/videos-libres/LICENCIAS.txt -->
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="barra">
+  <a class="barra__marca" href="#inicio" aria-label="Fermon Group, inicio">
+    <img src="assets/img/logo.jpg" alt="" width="40" height="40">
+    <span>Fermon Group</span>
+  </a>
+  <nav class="barra__nav" aria-label="Secciones">
+    <a href="#obra">La obra</a>
+    <a href="#capas">Capas</a>
+    <a href="#terreno">Terreno</a>
+    <a href="#interior">Interior</a>
+    <a href="#obras">Obra real</a>
+  </nav>
+  <a class="boton boton--chico" href="https://www.instagram.com/fermon_group/" target="_blank" rel="noopener noreferrer">Escríbenos</a>
+</header>
+
+<main id="contenido">
+  <!-- Portada: el nombre gigante se llena con la obra al atardecer -->
+  <section class="portada" id="inicio" data-portada>
+    <div class="portada__arriba" data-entra>
+      <p>Desarrollo · Construcción · Inversión</p>
+      <p>Ecuador</p>
+    </div>
+    <p class="portada__marca" aria-hidden="true">
+      <span class="portada__tinta">FER<wbr>MON</span>
+      <span class="portada__velo" data-marca-velo><span class="portada__foto" data-marca-foto>FER<wbr>MON</span></span>
+    </p>
+    <div class="portada__pie">
+      <h1 class="portada__titulo" data-dividir>Casas en Ecuador, de la tierra a las llaves.</h1>
+      <div class="portada__acciones" data-entra>
+        <a class="boton" href="#obra">Ver la obra <i aria-hidden="true">↓</i></a>
+        <a class="boton boton--linea" href="https://www.instagram.com/fermon_group/" target="_blank" rel="noopener noreferrer">Escríbenos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- La obra: el video crece desde la portada y avanza con el scroll -->
+  <section class="cine" id="obra" data-cine aria-label="La obra, de la tierra a las llaves">
+    <div class="cine__escena">
+      <div class="cine__marco" data-cine-marco>
+        <video class="cine__video" data-cine-video muted playsinline preload="auto" aria-hidden="true"></video>
+      </div>
+      <p class="ceja cine__ceja"><span>01</span> La obra</p>
+      <div class="cine__textos">
+        <h2 class="cine__titulo" data-cap="0 .21">Primero, la tierra.</h2>
+        <h2 class="cine__titulo" data-cap=".21 .45">Luego, la obra.</h2>
+        <h2 class="cine__titulo" data-cap=".45 .67">Cada semana, un poco más.</h2>
+        <h2 class="cine__titulo" data-cap=".67 .78">Ladrillo a ladrillo.</h2>
+        <h2 class="cine__titulo" data-cap=".78 1.01">Ahora es tu casa.</h2>
+      </div>
+      <ol class="cine__pasos" aria-hidden="true">
+        <li data-paso class="activo"><span>01</span> <b>Terreno</b><i></i></li>
+        <li data-paso><span>02</span> <b>Obra gris</b><i></i></li>
+        <li data-paso><span>03</span> <b>Avance semanal</b><i></i></li>
+        <li data-paso><span>04</span> <b>Mampostería</b><i></i></li>
+        <li data-paso><span>05</span> <b>Entrega</b><i></i></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Sepárala: maqueta 3D que se arma y se abre por capas -->
+  <section class="separa" id="capas" data-separa aria-labelledby="separa-titulo">
+    <div class="separa__escena">
+      <div class="separa__texto">
+        <p class="ceja"><span>02</span> Capas</p>
+        <h2 class="titulo" id="separa-titulo" data-dividir>Sepárala.</h2>
+        <p data-entra>Cimientos, planta baja, planta alta y cubierta. Antes de construir te mostramos de qué está hecha tu casa, capa por capa.</p>
+        <label class="control" data-entra>
+          <span>Separar las capas</span>
+          <input type="range" min="0" max="100" value="0" data-separar>
+        </label>
+      </div>
+      <div class="separa__maqueta" data-maqueta-caja>
+        <canvas data-maqueta aria-hidden="true"></canvas>
+        <div class="separa__etiquetas" aria-hidden="true">
+          <span data-capa>Cimientos</span>
+          <span data-capa>Planta baja</span>
+          <span data-capa>Planta alta</span>
+          <span data-capa>Cubierta</span>
+        </div>
+        <p class="separa__pista" aria-hidden="true">Arrastra para separar</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Danos el terreno: qué hacemos con tu lote y antes/después -->
+  <section class="terreno" id="terreno" aria-labelledby="terreno-titulo">
+    <video class="terreno__fondo" data-auto poster="assets/video/terreno.jpg" muted playsinline loop preload="none" aria-hidden="true">
+      <source src="assets/video/terreno-movil.mp4" media="(max-aspect-ratio: 4/5)" type="video/mp4">
+      <source src="assets/video/terreno.mp4" type="video/mp4">
+    </video>
+    <div class="terreno__texto">
+      <p class="ceja"><span>03</span> Terreno</p>
+      <h2 class="titulo" id="terreno-titulo" data-dividir>Danos el terreno.</h2>
+      <p data-entra>¿Tienes un lote? Nosotros nos encargamos del resto. Tú solo vienes a ver cómo avanza.</p>
+      <ol class="terreno__pasos" data-entra>
+        <li><b>Diseñamos</b> la casa para tu lote.</li>
+        <li><b>Sacamos</b> los permisos.</li>
+        <li><b>Construimos</b> y te mostramos el avance.</li>
+      </ol>
+    </div>
+    <figure class="antes" data-antes>
+      <img src="assets/video/despues-1440.jpg" alt="Casa terminada por Fermon Group" width="1440" height="1800" decoding="async" fetchpriority="low">
+      <div class="antes__obra"><img src="assets/video/antes-1440.jpg" alt="El mismo proyecto en obra" width="1440" height="1800" decoding="async" fetchpriority="low"></div>
+      <span class="antes__linea" aria-hidden="true"></span>
+      <figcaption><span>Obra</span><span>Entrega</span></figcaption>
+      <input class="antes__control" type="range" min="0" max="100" value="50" aria-label="Comparar obra y casa terminada" data-antes-control>
+    </figure>
+  </section>
+
+  <!-- Entra: una puerta doble de madera se abre con el scroll y deja ver el interior de una casa de Fermon -->
+  <section class="entra" id="interior" data-entra-casa aria-labelledby="entra-titulo">
+    <div class="entra__escena">
+      <div class="entra__vano">
+      <video class="entra__video" data-auto muted playsinline loop preload="none" poster="assets/video/interior-casa.jpg" aria-label="Interior de una casa entregada por Fermon Group: escalera, cocina, clóset y baño">
+        <source src="assets/video/interior-cliente.mp4" media="(max-aspect-ratio: 4/5)" type="video/mp4">
+        <source src="assets/video/interior-casa.mp4" type="video/mp4">
+      </video>
+      <div class="entra__puerta" aria-hidden="true">
+        <div class="entra__hoja entra__hoja--izq" data-hoja><i></i></div>
+        <div class="entra__hoja entra__hoja--der" data-hoja><i></i></div>
+      </div>
+      </div>
+      <div class="entra__llamado" aria-hidden="true">
+        <p class="ceja"><span>04</span> Interior</p>
+        <p class="entra__palabra">Entra.</p>
+        <p class="entra__pista">Baja para abrir la puerta <i>↓</i></p>
+      </div>
+      <div class="entra__texto">
+        <p class="ceja"><span>04</span> Interior</p>
+        <h2 class="titulo" id="entra-titulo">Así se ve por dentro.</h2>
+        <ul class="entra__lista">
+          <li>Porcelanato</li><li>Cocina con isla</li><li>Clósets de madera</li><li>Luz cálida</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Obra real: fotos y video de sus propias obras (cuadros de sus reels, mejorados con Real-ESRGAN) -->
+  <section class="obras" id="obras" aria-labelledby="obras-titulo">
+    <div class="obras__rejilla">
+      <div class="obras__texto">
+        <p class="ceja"><span>05</span> Obra real</p>
+        <h2 class="obras__titulo" id="obras-titulo" data-dividir>Ya están en pie.</h2>
+        <p data-entra>Casas que levantamos en Santo Domingo, tal como las entregamos.</p>
+      </div>
+      <figure class="obras__video" data-entra>
+        <video data-auto src="assets/video/recorrido-cliente.mp4" poster="assets/video/recorrido-cliente.jpg" muted playsinline loop preload="none" aria-label="Recorrido por una casa de Fermon Group: fachada, sala, cocina y patio"></video>
+      </figure>
+      <figure data-entra><img src="assets/img/obras/fachada.jpg" alt="Fachada moderna con portón negro y revestimiento de madera" width="1080" height="1350" loading="lazy" decoding="async"></figure>
+      <figure data-entra><img src="assets/img/obras/cocina.jpg" alt="Cocina con isla, luz cálida en el techo y salida al patio" width="1080" height="1350" loading="lazy" decoding="async"></figure>
+      <figure data-entra><img src="assets/img/obras/piscina.jpg" alt="Patio con piscina y césped junto a la casa" width="1080" height="1350" loading="lazy" decoding="async"></figure>
+      <figure data-entra><img src="assets/img/obras/acabados.jpg" alt="Mueble de madera con vidrio y luz LED" width="1080" height="1350" loading="lazy" decoding="async"></figure>
+      <figure data-entra><img src="assets/img/obras/escalera.jpg" alt="Escalera volada junto a un ventanal de piso a techo" width="1080" height="1350" loading="lazy" decoding="async"></figure>
+    </div>
+  </section>
+
+  <!-- Cierre naranja: el nombre en franjas -->
+  <section class="cierre" aria-labelledby="cierre-titulo">
+    <p class="cierre__marca" data-losas aria-hidden="true">FERMON</p>
+    <div class="cierre__pie">
+      <h2 class="titulo" id="cierre-titulo" data-dividir>¿Hablamos de tu casa?</h2>
+      <p data-entra>Cuéntanos qué buscas y te respondemos con opciones reales, no con un folleto.</p>
+      <a class="boton boton--grande" href="https://www.instagram.com/fermon_group/" target="_blank" rel="noopener noreferrer" data-entra>Escríbenos por Instagram <i aria-hidden="true">→</i></a>
+    </div>
+    <footer class="pie">
+      <img src="assets/img/logo.jpg" alt="Logo de Fermon Group" width="48" height="48" loading="lazy">
+      <p>© 2026 Fermon Group</p>
+      <p class="pie__creditos">Fotos de obra: Fermon Group · Videos de apoyo: Mixkit</p>
+      <a href="https://www.instagram.com/fermon_group/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </footer>
+  </section>
+</main>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
